@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Harshit's student developer portfolio, skills, projects, and contact information.">
+    <title>Harshit.dev - My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+/* Base styles: consistent colours, readable type and flexible sizing */
+:root {
+    --primary: #635bff;
+    --primary-dark: #443bd6;
+    --ink: #26334d;
+    --muted: #66718a;
+    --page: #f4f7ff;
+    --soft: #e8edff;
+    --white: #ffffff;
+    --shadow: 0 0.5rem 1.5rem rgba(38, 51, 77, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--page);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+/* Header and navigation: Flexbox keeps the brand and links aligned */
+.navbar {
+    background-color: var(--white);
+    padding: 1.1rem 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(38, 51, 77, 0.06);
+}
+
+.navbar h2 {
+    color: var(--primary);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem 0.8rem;
+}
+
+.links a {
+    text-decoration: none;
+    color: var(--ink);
+    padding: 0.35rem 0.2rem;
+    transition: color 0.25s ease;
+}
+
+.links a:hover,
+.links a:focus {
+    color: var(--primary);
+}
+
+/* Hero: Flexbox places the introduction beside the profile image */
+.home {
+    background: linear-gradient(120deg, #e8edff, #f5f6ff);
+    padding: clamp(3.5rem, 8vw, 6.5rem) 8%;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.hero-copy {
+    flex: 1 1 55%;
+}
+
+.home h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.15;
+    margin: 0.5rem 0;
+    color: var(--primary);
+}
+
+.home h2 {
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    margin: 0.5rem 0 1rem;
+}
+
+.home p {
+    font-size: 1.05rem;
+    max-width: 42rem;
+}
+
+/* Animated text changes colour to highlight the developer role */
+.role-text {
+    color: var(--primary);
+    display: inline-block;
+    animation: role-colour 3s ease-in-out infinite alternate;
+}
+
+@keyframes role-colour {
+    from { color: #635bff; }
+    to { color: #159a9a; }
+}
+
+/* Profile image styling */
+.profile-frame {
+    flex: 0 1 280px;
+    width: min(280px, 35vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 0.55rem;
+    background: linear-gradient(135deg, var(--primary), #9b94ff);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.profile-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #dce1ff;
+}
+
+.profile-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    border-radius: 50%;
+    background: #dce1ff;
+    color: var(--primary);
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+/* Shared button treatment with a small hover movement */
+.button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    margin: 0.6rem 0.5rem 0 0;
+    border-radius: 0.4rem;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.button:hover,
+.button:focus {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+/* Welcome and common content sections use consistent spacing */
+.welcome {
+    text-align: center;
+    padding: 3.2rem 8%;
+}
+
+.welcome h1,
+.section h1 {
+    color: var(--primary);
+}
+
+.section {
+    padding: 3.5rem 8%;
+    text-align: center;
+}
+
+.section > p,
+.welcome > p {
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* CSS Grid creates even card layouts that adapt to available width */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+    align-items: stretch;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0.8rem 1.8rem rgba(38, 51, 77, 0.14);
+}
+
+.card h2 {
+    font-size: 1.8rem;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.card a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.card a:hover,
+.card a:focus {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* About content is kept in a readable, centred panel */
+.about-box {
+    background-color: var(--white);
+    max-width: 700px;
+    margin: 1.8rem auto;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: 0.75rem;
+    text-align: left;
+    line-height: 1.7;
+    box-shadow: var(--shadow);
+}
+
+/* Skill indicators use flexible widths inside their track */
+.bar {
+    background-color: #e2e5f0;
+    height: 0.65rem;
+    border-radius: 1rem;
+    margin-top: 0.9rem;
+    overflow: hidden;
+}
+
+.html-progress, .css-progress, .flex-progress, .problem-progress,
+.python-progress, .grid-progress {
+    background: linear-gradient(90deg, var(--primary), #8f88ff);
+    height: 100%;
+    border-radius: inherit;
+}
+
+.html-progress { width: 85%; }
+.css-progress { width: 65%; }
+.flex-progress { width: 45%; }
+.problem-progress { width: 70%; }
+.python-progress { width: 55%; }
+.grid-progress { width: 60%; }
+
+/* Project area and achievement panels share the portfolio theme */
+#projects,
+.contact {
+    background-color: var(--soft);
+}
+
+.achievement-box {
+    background-color: var(--white);
+    max-width: 650px;
+    margin: 1.25rem auto;
+    padding: 1.25rem;
+    border-radius: 0.65rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.achievement-box:hover {
+    transform: translateY(-3px);
+}
+
+.achievement-box p {
+    line-height: 1.5;
+}
+
+/* Contact details and form fields remain readable on narrow screens */
+.contact-box {
+    background-color: var(--white);
+    max-width: 600px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    border-radius: 0.65rem;
+    text-align: left;
+    box-shadow: var(--shadow);
+}
+
+.contact-box input[type="text"],
+.contact-box input[type="email"],
+.contact-box textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cccccc;
+    border-radius: 0.35rem;
+    font: inherit;
+    margin-bottom: 0.8rem;
+}
+
+.contact-box textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.contact-box input[type="submit"] {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact-box input[type="submit"]:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Footer closes the page with clear links and matching colours */
+.footer {
+    background-color: #202943;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    line-height: 1.8;
+}
+
+.footer a {
+    color: #c5c8ff;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Tablet layout: navigation wraps and hero content gets more room */
+@media (max-width: 850px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .links {
+        justify-content: flex-start;
+    }
+
+    .home {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero-content {
+        gap: 1.5rem;
+    }
+
+    .profile-frame {
+        flex-basis: 230px;
+        width: 230px;
+    }
+}
+
+/* Mobile layout: hero text comes first and cards stack naturally */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .links a {
+        font-size: 0.9rem;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-copy {
+        order: 1;
+    }
+
+    .profile-frame {
+        order: 2;
+        width: 190px;
+        flex-basis: 190px;
+    }
+
+    .home p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .section,
+    .welcome {
+        padding: 2.5rem 5%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Header navigation: links connect to each section of the page -->
+    <div class="navbar">
+        <h2>Harshit.dev</h2>
+
+        <div class="links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero section: introduction and profile image use a responsive Flexbox row -->
+    <div class="home" id="home">
+        <div class="hero-content">
+
+            <div class="hero-copy">
+                <p>HELLO, WORLD! 👋</p>
+                <h1>I'm Harshit,</h1>
+                <h2>a Student <span class="role-text">Developer</span>.</h2>
+
+                <p>
+                    I love coding, designing websites, exploring technology,
+                    and turning creative ideas into real projects.
+                </p>
+
+                <a class="button" href="#projects">View My Projects</a>
+                <a class="button" href="#about">About Me</a>
+            </div>
+
+            <div class="profile-frame">
+                <img src="proffesional profile.jpeg" alt="Harshit's profile photograph"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+                <div class="profile-fallback" aria-label="Profile image placeholder">HR</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Welcome section: quick links to the main portfolio areas -->
+    <div class="welcome">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Here's a little look at what I learn and create.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>🎓</h2>
+                <h3>My Story</h3>
+                <p>Discover my interests, education, and goals.</p>
+                <a href="#about">Know Me</a>
+            </div>
+
+            <div class="card">
+                <h2>💻</h2>
+                <h3>My Work</h3>
+                <p>Explore websites, games, and creative projects.</p>
+                <a href="#projects">Explore</a>
+            </div>
+
+            <div class="card">
+                <h2>🏆</h2>
+                <h3>My Achievements</h3>
+                <p>See my learning milestones and accomplishments.</p>
+                <a href="#achievements">View More</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- About section: background, interests, and learning goals -->
+    <div class="section" id="about">
+        <h1>About Me 👋</h1>
+        <p>Get to know the person behind the projects.</p>
+
+        <div class="about-box">
+            <h2>My Story</h2>
+
+            <p>
+                Hi! I'm Harshit, a curious student who loves discovering
+                how technology works. I started learning coding because
+                I wanted to create my own websites and games.
+            </p>
+
+            <p>
+                I believe that every mistake is an opportunity to learn.
+                My goal is to use creativity and technology to solve
+                real-world problems. I enjoy experimenting with new ideas,
+                improving my code, and learning from each project.
+            </p>
+
+            <h3>My Hobbies</h3>
+            <p>📚 Reading books and playing volleyball</p>
+            <p>🎨 Drawing and designing</p>
+            <p>💻 Coding websites and games</p>
+            <p>⚽ Playing outdoor games</p>
+
+            <h3>Quick Facts</h3>
+            <p>🎓 Class: B.Tech</p>
+            <p>📍 City: Faridabad</p>
+            <p>💡 Interest: Technology</p>
+            <p>🚀 Dream: Build an app</p>
+            <p>🌱 Currently: Learning CSS</p>
+        </div>
+    </div>
+
+    <!-- Skills section: responsive Grid cards with progress indicators -->
+    <div class="section skills" id="skills">
+        <h1>My Skills 🚀</h1>
+        <p>Skills I'm learning and practising every day.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>🌐 HTML</h2>
+                <p>Building the structure of websites.</p>
+                <p>Learning 85%</p>
+                <div class="bar">
+                    <div class="html-progress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎨 CSS</h2>
+                <p>Adding colours, layouts, and styles.</p>
+                <p>Practising 65%</p>
+                <div class="bar">
+                    <div class="css-progress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📐 Flexbox</h2>
+                <p>Arranging elements on a webpage.</p>
+                <p>Exploring 45%</p>
+                <div class="bar">
+                    <div class="flex-progress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🧠 Problem Solving</h2>
+                <p>Breaking problems into simple steps.</p>
+                <p>Growing 70%</p>
+                <div class="bar">
+                    <div class="problem-progress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🐍 Python</h2>
+                <p>Learning programming fundamentals and writing simple programs.</p>
+                <p>Practising 55%</p>
+                <div class="bar">
+                    <div class="python-progress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>▦ CSS Grid</h2>
+                <p>Creating clean and responsive page layouts.</p>
+                <p>Exploring 60%</p>
+                <div class="bar">
+                    <div class="grid-progress"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Projects section: sample work displayed in a responsive card grid -->
+    <div class="section" id="projects">
+        <h1>My Projects 💻</h1>
+        <p>Every project is a new opportunity to learn.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>🌐</h2>
+                <p>PROJECT 01</p>
+                <h3>Personal Website</h3>
+                <p>A website to introduce myself and display my work.</p>
+                <p>HTML | CSS</p>
+            </div>
+
+            <div class="card">
+                <h2>📝</h2>
+                <p>PROJECT 02</p>
+                <h3>Portfolio</h3>
+                <p>A basic portfolio design to organise personal information, skills, and work in one place.</p>
+                <p>HTML | CSS | Layout</p>
+            </div>
+
+            <div class="card">
+                <h2>🌱</h2>
+                <p>PROJECT 03</p>
+                <h3>Go Green</h3>
+                <p>A website sharing ideas to protect the environment.</p>
+                <p>HTML | CSS</p>
+            </div>
+
+            <div class="card">
+                <h2>💰</h2>
+                <p>PROJECT 04</p>
+                <h3>My Budget Planner</h3>
+                <p>A simple student-focused planner concept for recording expenses and understanding saving habits.</p>
+                <p>UI Design | CSS</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Achievements section: milestones shown in consistent content panels -->
+    <div class="section achievements" id="achievements">
+        <h1>Achievements 🏆</h1>
+        <p>Celebrating the progress I make along the way.</p>
+
+        <div class="achievement-box">
+            <h3>🌐 Built My First Website</h3>
+            <p>Created my first webpage using HTML and basic CSS.</p>
+            <p>Milestone 01</p>
+        </div>
+
+        <div class="achievement-box">
+            <h3>💻 Completed Coding Challenges</h3>
+            <p>Practised logical thinking by solving beginner problems.</p>
+            <p>Milestone 02</p>
+        </div>
+
+        <div class="achievement-box">
+            <h3>🎨 Designed My Own Portfolio</h3>
+            <p>Learned to arrange content using CSS.</p>
+            <p>Milestone 03</p>
+        </div>
+
+        <div class="achievement-box">
+            <h3>🚀 My Next Goal</h3>
+            <p>Build a useful website that solves a real-world problem.</p>
+            <p>Coming Soon</p>
+        </div>
+    </div>
+
+    <!-- Contact section: contact information and message form -->
+    <div class="section contact" id="contact">
+        <h1>Let's Connect! ✉️</h1>
+        <p>Have an idea or want to talk about technology? Say hello!</p>
+
+        <div class="contact-box">
+            <h2>Get in Touch</h2>
+            <p>📧 hasrhit@example.com</p>
+            <p>📍 Faridabda</p>
+            <p>💡 Open to creative project ideas</p>
+
+            <p>
+                I enjoy meeting people who love learning,
+                building, and sharing ideas.
+            </p>
+        </div>
+
+        <div class="contact-box">
+            <h2>Send a Message</h2>
+
+            <form action="#" method="post">
+                <p>Your Name</p>
+                <input type="text" name="name" placeholder="Enter your name" aria-label="Your name" required>
+
+                <p>Your Email</p>
+                <input type="email" name="email" placeholder="Enter your email" aria-label="Your email" required>
+
+                <p>Your Message</p>
+                <textarea name="message" placeholder="Write your message" aria-label="Your message" required></textarea>
+
+                <br><br>
+                <input type="submit" value="Send Message ✉️">
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer: closing note and return-to-top navigation -->
+    <div class="footer">
+        <h2>Harshit.dev</h2>
+        <p>Turning ideas into reality.</p>
+        <p>Made with ❤️ using HTML & CSS | © 2026</p>
+        <a href="#home">Back to Top ↑</a>
+    </div>
+
+</body>
+</html>
